@@ -8,6 +8,11 @@
 # Everything not set here is inherited from openg2p-registry.
 
 global:
+  # The Registry Connector's Celery broker: a DB of the commons Redis of its
+  # own, one per registry (Farmer 1, Crop Sown 2, Agents 3, Livestock 4), since
+  # the connector's queue names are fixed and two connectors sharing a Redis DB
+  # would take each other's tasks.
+  redisDb: 3
   baseDomain: '{{ .Release.Namespace }}.openg2p.org'
   registryVariant: 'agents-registry'
   registryHostname: '{{ .Release.Name }}.{{ tpl .Values.global.baseDomain $ }}'
@@ -21,15 +26,6 @@ global:
   consentEnforcementEnabled: false
   partnerDataScopesPublicGetEnabled: false
   partnerSignatureValidationEnabled: true
-
-  # The Registry Connector (registry.registryConnector, off): the platform's
-  # optional ingestion gateway (ODK Central, webhooks, event buses → the partner
-  # API's ingest_data). Of use here only if an existing agent system pushes its
-  # records that way. Its chart does not template these, so they are literal:
-  # set the hostname, and the partner API's service (<release>-partner-api),
-  # when turning it on.
-  connectorHostname: ''
-  partnerApiService: 'agents-partner-api'
 
   # Object store: the in-cluster commons Garage (S3-compatible).
   minioHost: 'commons-garage:3900'
@@ -141,9 +137,12 @@ registry:
   beneApi:
     enabled: false
 
-  # The Registry Connector (ingestion gateway), off: see global.connectorHostname.
+  # The Registry Connector (the platform's ingestion gateway: ODK Central,
+  # webhooks, event buses into the partner API's ingest_data), on. Its hostname
+  # is <release>-connector.<domain> and it calls this release's partner API
+  # (global.connectorHostname and global.partnerApiService, from the platform).
   registryConnector:
-    enabled: false
+    enabled: true
 
   # ── Verifiable credentials: an agent's ID card, issued at the counter ──────
   #
