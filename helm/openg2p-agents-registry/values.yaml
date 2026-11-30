@@ -8,11 +8,6 @@
 # Everything not set here is inherited from openg2p-registry.
 
 global:
-  # The Registry Connector's Celery broker: a DB of the commons Redis of its
-  # own, one per registry (Farmer 1, Crop Sown 2, Agents 3, Livestock 4), since
-  # the connector's queue names are fixed and two connectors sharing a Redis DB
-  # would take each other's tasks.
-  redisDb: 3
   baseDomain: '{{ .Release.Namespace }}.openg2p.org'
   registryVariant: 'agents-registry'
   registryHostname: '{{ .Release.Name }}.{{ tpl .Values.global.baseDomain $ }}'
