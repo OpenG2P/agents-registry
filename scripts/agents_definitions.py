@@ -278,7 +278,9 @@ SECTIONS = [
      ], **{"section-column-span": 3})},
 ]
 
-# Register tabs, in order: (tab_id, label, order, [section_id ...]).
+# Register tabs, in order: (tab_id, text, order, [section_id ...]). The platform
+# stores the tab_id as the label (a translation key); the text becomes its
+# English translation.
 TABS = [
     ("agent_profile_tab", "Profile", 0,
      ["agent_header_section", "agent_personal_section", "agent_contact_section"]),
