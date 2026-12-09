@@ -14,12 +14,10 @@ global:
 
   # Not shared with partners: no bank, insurer or OAN service reads agents
   # through the Exchange. Every consent path is off: the Partner API asks no
-  # Consent Manager, and there is no data scope catalogue to publish (the
-  # registry has no data scopes). It still checks every partner's signature: it
-  # is deployed only to take data in (a learning platform's trainings, an
-  # existing agent system's records).
+  # Consent Manager, and the registry has no data scopes. It still checks every
+  # partner's signature: it is deployed only to take data in (a learning
+  # platform's trainings, an existing agent system's records).
   consentEnforcementEnabled: false
-  partnerDataScopesPublicGetEnabled: false
   partnerSignatureValidationEnabled: true
 
   # Object store: the commons Garage and the S3 secret its init job writes
