@@ -293,7 +293,7 @@ TABS = [
 
 # Registering a new agent: the staff intake form, approved in AWE.
 INTAKE = {
-    "form_id": INTAKE_FORM, "form_mnemonic": "agent_intake_form",
+    "form_id": INTAKE_FORM, "form_mnemonic": "agent_intake_form", "form_label": "Agent Intake Form",
     "form_description": "Registers a new agent. The Agent ID is generated on approval.",
     "tab_id": "agent_intake_tab",
     "sections": ["agent_personal_section", "agent_contact_section", "agent_employment_section",
