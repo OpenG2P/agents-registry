@@ -390,6 +390,8 @@ ACTIVITY_TYPES = [
             "score": {"type": "number", "title": "Score (%)", "minimum": 0, "maximum": 100},
         }),
         "is_repeatable": True,
+        # One completion per course per day.
+        "uniqueness_fields": ["occurred_on", "course_title"],
         "allow_future_dated": False,
         "reference_rules": {**_REFERENCES,
                             "delivery_mode": {"kind": "ATTRIBUTE", "attribute": "AGENT_TRAINING_DELIVERY_MODE",
@@ -409,6 +411,8 @@ ACTIVITY_TYPES = [
             "valid_until": {**_DATE, "title": "Valid until"},
         }),
         "is_repeatable": True,
+        # One award per certification per day.
+        "uniqueness_fields": ["occurred_on", "certification"],
         "allow_future_dated": False,
         "reference_rules": _REFERENCES,
     },

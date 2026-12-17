@@ -114,6 +114,16 @@ async def test_course_dates_and_hours(service, clean, agent):
     assert "no score was recorded" in " ".join(failed.rule_warnings)
 
 
+async def test_the_same_course_twice_on_one_day(service, clean, agent):
+    first, _ = await service.append(training(5, **COURSE), "t", "STAFF_PORTAL")
+    with pytest.raises(G2PRegistryException) as info:
+        await service.append(training(5, **{**COURSE, "course_title": " integrated soil FERTILITY management"}),
+                             "t", "STAFF_PORTAL")
+    assert info.value.code == "ACT-ERR-011" and first.activity_id in info.value.message
+    await service.append(training(5, **{**COURSE, "course_title": "Compost making"}), "t", "STAFF_PORTAL")
+    await service.append(training(1, **COURSE), "t", "STAFF_PORTAL")  # a refresher on another day
+
+
 async def test_a_correction_replaces_the_training(service, clean, agent, database):
     first, _ = await service.append(training(20, **COURSE, hours=24), "t", "STAFF_PORTAL")
     fixed = await service.supersede(REG, first.activity_id, "hours re-entered", "t", "STAFF_PORTAL",
